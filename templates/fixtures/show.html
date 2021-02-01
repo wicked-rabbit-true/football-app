@@ -12,10 +12,13 @@
     </tr>
     {% for fixture in fixtures %}
     <tr>
-        <td>{{teams[fixture.home_team_id-1].team_name}}</td>
+        <td><a
+                href="/fixtures/{{teams[fixture.home_team_id-1].team_name}}/team_fixtures">{{teams[fixture.home_team_id-1].team_name}}</a>
+        </td>
 
         <td>vs</td>
-        <td>{{teams[fixture.away_team_id-1].team_name}}</td>
+        <td><a href="/fixtures/{{teams[fixture.away_team_id-1].team_name}}/team_fixtures">
+                {{teams[fixture.away_team_id-1].team_name}}</a></td>
         <td>{{fixture.fixture_date}}</td>
         <td>{{fixture.fixture_result}}</td>
     </tr>

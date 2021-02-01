@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<!-- Display teams in the league -->
+<table>
+    <tr>
+        <th>Home Team Name</th>
+        <th>vs</th>
+        <th>Away Team Name</th>
+        <th>Fixture Date</th>
+        <th>Fixture Result</th>
+    </tr>
+    {% for fixture in fixtures %}
+    <!-- <p>Select Team is: {{team_name}} {{teams[fixture.home_team_id-1].team_name}}</p> -->
+    {% if (team_name == teams[fixture.home_team_id-1].team_name) or (team_name ==
+    teams[fixture.away_team_id-1].team_name) %}
+    <tr>
+        <td>{{teams[fixture.home_team_id-1].team_name}}</td>
+
+        <td>vs</td>
+        <td>{{teams[fixture.away_team_id-1].team_name}}</td>
+        <td>{{fixture.fixture_date}}</td>
+        <td>{{fixture.fixture_result}}</td>
+    </tr>
+    {% endif %}
+    {% endfor %}
+</table>
+
+{% endblock %}
